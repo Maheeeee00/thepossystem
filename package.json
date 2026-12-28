@@ -1,0 +1,9 @@
+{
+  "name": "galla-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant POS that works offline, with an online owner dashboard",
+  "engines": { "node": "24.x" },
+  "scripts": { "start": "node server.js", "test": "node tests/shop.js && node tests/features.js" },
+  "dependencies": { "pg": "^8.13.0" }
+}
