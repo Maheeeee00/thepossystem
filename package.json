@@ -3,7 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "description": "Restaurant POS that works offline, with an online owner dashboard",
-  "engines": { "node": "24.x" },
-  "scripts": { "start": "node server.js", "test": "node tests/shop.js && node tests/features.js" },
-  "dependencies": { "pg": "^8.13.0" }
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/shop.js && node tests/features.js",
+    "demo": "node demo/build.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "sql.js": "^1.17.0"
+  }
 }

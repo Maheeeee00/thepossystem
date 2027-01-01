@@ -514,7 +514,7 @@ function cloud() {
       tx(() => { for (const i of b.items) { need(['order', 'shift'].includes(i.kind) && isUuid(i.id) && Number.isInteger(i.rev) && isDay(i.day), 'Bad record'); run('INSERT INTO docs VALUES(?,?,?,?,?,?) ON CONFLICT(branch,kind,id) DO UPDATE SET rev=excluded.rev,day=excluded.day,data=excluded.data WHERE excluded.rev>docs.rev', br.id, i.kind, i.id, i.rev, i.day, JSON.stringify(i.data)); } run('UPDATE branches SET seen=? WHERE id=?', now(), br.id); });
       return send(res, 200, { ok: b.items.length });
     }
-    if (p === '/') return page(res, 'web/index.html');
+    if (p === '/') return page(res, 'web/owner/index.html');
     sameSite(req);
     if (p === '/api/login' && req.method === 'POST') { const b = await body(req); if (b.logout) { sessions.delete(sha(cookie(req, 'own'))); return send(res, 200, {}); } guard('owner', () => crypto.timingSafeEqual(Buffer.from(sha(String(b.password || ''))), Buffer.from(sha(PW)))); const t = crypto.randomBytes(32).toString('hex'); sessions.set(sha(t), now() + 12 * 3600e3); return send(res, 200, {}, { 'Set-Cookie': `own=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${process.env.INSECURE_LOCAL ? '' : '; Secure'}` }); }
     need((sessions.get(sha(cookie(req, 'own'))) || 0) > now(), 'Please log in', 401);

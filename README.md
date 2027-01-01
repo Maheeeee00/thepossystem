@@ -37,6 +37,9 @@ Connect them to the same Wi-Fi as the main PC. Open the "Other devices" address 
 ## Printers
 Use network (LAN) thermal printers that support ESC/POS. Enter their addresses under Settings. If a printer is off, tickets wait and print later. Without a network printer, "Print bill" uses the browser's print window. Printed tickets support English letters only.
 
+## Demo
+The main page of the Vercel site (`web/index.html`) is a demo of the whole POS with sample data. It needs no password and no database. It runs inside each visitor's browser, and refreshing starts it again. Staff logins in the demo use PIN 1234. You can also double-click `web/index.html` to show it without internet. After changing the POS, run `npm install` and `npm run demo` to rebuild it.
+
 ## Put the owner dashboard online (GitHub and Vercel)
 The POS itself stays on the restaurant PC, because Vercel cannot reach your printers or work without internet. Only the owner dashboard goes on Vercel.
 
@@ -53,8 +56,8 @@ The POS itself stays on the restaurant PC, because Vercel cannot reach your prin
 2. In Vercel choose Add New > Project and import the repository. Leave the build settings as they are.
 3. Add an environment variable `OWNER_PASSWORD` with a password of 12 characters or more.
 4. In the project's Storage tab, connect a Postgres database such as Neon. It adds `DATABASE_URL` by itself.
-5. Redeploy, open the site and log in.
-6. Press Add branch. Copy the address and key into the restaurant POS under Settings > Online owner dashboard. Use the main production address, not a preview address.
+5. Redeploy, open the site address with `/owner` at the end, and log in.
+6. Press Add branch. Copy the address (without `/owner`) and key into the restaurant POS under Settings > Online owner dashboard. Use the main production address, not a preview address.
 
 Vercel's free Hobby plan is for personal, non-commercial use, so a real restaurant needs the Pro plan. Customer names, phones, addresses and order notes are not sent online.
 
